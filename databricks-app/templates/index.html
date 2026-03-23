@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- TODO: REPLACE — Set your app title -->
+  <title>Model Predictions</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: #f5f5f5;
+    }
+    .tab-bar {
+      display: flex; align-items: center;
+      background: #1e3a5f; height: 48px; padding: 0; margin: 0;
+    }
+    .tab-bar button {
+      background: transparent; color: #ffffffcc; border: none;
+      border-bottom: 3px solid transparent; padding: 0 24px;
+      height: 48px; font-size: 14px; font-weight: 500;
+      font-family: inherit; cursor: pointer;
+      transition: background 0.15s, color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .tab-bar button:hover { background: rgba(255,255,255,0.08); color: #fff; }
+    .tab-bar button.active { color: #fff; border-bottom-color: #fff; background: rgba(255,255,255,0.1); }
+    .tab-bar .spacer { flex: 1; }
+    .tab-bar .download-btn {
+      display: flex; align-items: center; gap: 6px;
+      margin-right: 16px; padding: 6px 14px;
+      background: rgba(255,255,255,0.12); color: #fff;
+      border: 1px solid rgba(255,255,255,0.25); border-radius: 4px;
+      font-size: 13px; font-weight: 500; font-family: inherit;
+      cursor: pointer; text-decoration: none;
+      transition: background 0.15s; white-space: nowrap; height: 32px;
+    }
+    .tab-bar .download-btn:hover { background: rgba(255,255,255,0.22); }
+    .tab-bar .download-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .model-info {
+      display: flex; align-items: center; gap: 12px;
+      margin-right: 16px; color: rgba(255,255,255,0.55);
+      font-size: 12px; white-space: nowrap;
+    }
+    .model-info .model-badge {
+      padding: 3px 8px; background: rgba(255,255,255,0.1);
+      border: 1px solid rgba(255,255,255,0.15); border-radius: 3px;
+      font-weight: 600; color: rgba(255,255,255,0.75); letter-spacing: 0.02em;
+    }
+    .tab-content { display: none; width: 100%; height: calc(100vh - 48px); }
+    .tab-content.active { display: block; }
+    .tab-content iframe { width: 100%; height: 100%; border: none; display: block; }
+    .placeholder {
+      display: flex; align-items: center; justify-content: center;
+      height: 100%; color: #888; font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+  <div class="tab-bar">
+    <!-- TODO: REPLACE — Rename tabs for your use case -->
+    <button class="active" data-tab="predictions" onclick="switchTab('predictions')">Predictions</button>
+    <button data-tab="features" onclick="switchTab('features')">Feature Importance</button>
+    <div class="spacer"></div>
+    {% if model %}
+    <div class="model-info">
+      <span class="model-badge">v{{ model.version }} {{ model.model_type }}</span>
+      <span>Updated {{ model.predictions_updated }}</span>
+    </div>
+    {% endif %}
+    <!-- TODO: REPLACE — Update the CSV filename -->
+    <a class="download-btn" href="/static/predictions.csv" download>
+      <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      Download CSV
+    </a>
+  </div>
+
+  <div id="tab-predictions" class="tab-content active">
+    <!-- TODO: REPLACE — Point to your predictions HTML or build a table here -->
+    <div class="placeholder">Run notebook 4 to generate predictions, then refresh.</div>
+  </div>
+
+  <div id="tab-features" class="tab-content">
+    <!-- TODO: REPLACE — Point to your feature importance visualisation -->
+    <div class="placeholder">Run notebook 5 to generate feature importance, then refresh.</div>
+  </div>
+
+  <script>
+    function switchTab(tabId) {
+      var buttons = document.querySelectorAll('.tab-bar button');
+      var panels = document.querySelectorAll('.tab-content');
+      for (var i = 0; i < buttons.length; i++) buttons[i].classList.remove('active');
+      for (var i = 0; i < panels.length; i++) panels[i].classList.remove('active');
+      document.querySelector('[data-tab="' + tabId + '"]').classList.add('active');
+      document.getElementById('tab-' + tabId).classList.add('active');
+    }
+  </script>
+</body>
+</html>

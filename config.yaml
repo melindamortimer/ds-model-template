@@ -1,0 +1,6 @@
+# TODO: REPLACE with your MLflow experiment and model names
+mlflow:
+  experiment_name: /Users/<your-email>/experiments/<your-project>
+  registered_model_name: <your-model-name>
+  # Optional: pin a specific model version instead of using 'champion' alias
+  # pinned_version: "3"

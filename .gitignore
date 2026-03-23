@@ -1,0 +1,44 @@
+# Outputs (generated at runtime)
+outputs/*
+!outputs/.gitkeep
+
+# Databricks app static files (generated at runtime)
+databricks-app/static/*.csv
+databricks-app/static/*.html
+databricks-app/static/*.json
+databricks-app/__pycache__/
+databricks-app/.databricks/
+
+# Environment
+.env
+.venv/
+
+# Data files
+*.csv
+*.xlsx
+*.xlsm
+*.zip
+
+# OS
+.DS_Store
+
+# Editor/tool config (user-specific)
+.vscode/
+.claude/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+*.egg
+
+# Lock file (users regenerate)
+poetry.lock
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Testing
+.pytest_cache/
+htmlcov/
+.coverage
